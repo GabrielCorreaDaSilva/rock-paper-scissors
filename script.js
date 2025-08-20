@@ -11,24 +11,23 @@ function getComputerChoice() {
 
 function playRound(computerChoice, humanChoice)
  {
-    console.clear();
-    console.log(
-        `Computer choice: ${computerChoice} | Human choice: ${humanChoice} `);
+    choice.textContent = `Computer choice: ${computerChoice} | Human choice: ${humanChoice} `;
 
     if(computerChoice === humanChoice) {
-        console.log(`Draw! ${computerChoice} vs ${humanChoice}`);
+        result.textContent = `Draw! ${computerChoice} vs ${humanChoice}`;
     } else if(
     (humanChoice === 'Rock' && computerChoice === 'Scissors') || 
     (humanChoice === 'Scissors' && computerChoice === 'Paper') || 
     (humanChoice === 'Paper' && computerChoice === 'Rock')) {
-        console.log(`Player win! ${humanChoice} beats ${computerChoice}`);
+        result.textContent = `Player win! ${humanChoice} beats ${computerChoice}`
         humanScore++;
     } else {
-        console.log(`Computer win! ${computerChoice} beats ${humanChoice}`);
+        result.textContent = `Computer win! ${computerChoice} beats ${humanChoice}`
         computerScore++;
     }
 }
 
+const updateScore = () => score.textContent = `Computer score: ${computerScore} | Human score: ${humanScore} `;
 
 let humanScore = 0;
 let computerScore = 0;
@@ -42,6 +41,12 @@ paperButton.textContent = 'Paper';
 const scissorsButton = document.createElement('button');
 scissorsButton.textContent = 'Scissors';
 
+const score = document.createElement('div');
+score.textContent = `Computer score: ${computerScore} | Human score: ${humanScore} `;
+const choice = document.createElement('p');
+const result = document.createElement('p');
+
+
 const wrapper = document.createElement('div');
 wrapper.appendChild(rockButton);
 wrapper.appendChild(paperButton);
@@ -49,8 +54,13 @@ wrapper.appendChild(scissorsButton);
 wrapper.addEventListener('click', function(e) {
     const computerChoice = getComputerChoice();
     const humanChoice = e.target.textContent;
-    playRound(computerChoice, humanChoice)
+    playRound(computerChoice, humanChoice);
+    updateScore();
 });
 
 const body = document.querySelector('body');
+
+body.appendChild(score);
+body.appendChild(choice);
+body.appendChild(result);
 body.appendChild(wrapper);
