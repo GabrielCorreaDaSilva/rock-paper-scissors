@@ -25,6 +25,13 @@ function playRound(computerChoice, humanChoice)
         result.textContent = `Computer win! ${computerChoice} beats ${humanChoice}`
         computerScore++;
     }
+
+    if(humanScore >=5 || computerScore >= 5) {
+        const message = humanScore > computerScore ? "You won!" : " You lost!";
+        alert(message);
+        humanScore = 0;
+        computerScore = 0;
+    }
 }
 
 const updateScore = () => score.textContent = `Computer score: ${computerScore} | Human score: ${humanScore} `;
